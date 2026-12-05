@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+.terraform.lock.hcl
+crash.log
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store

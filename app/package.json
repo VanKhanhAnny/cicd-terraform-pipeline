@@ -1,0 +1,9 @@
+{
+  "name": "cicd-demo-app",
+  "version": "1.0.0",
+  "description": "Minimal Node web server for the CI/CD pipeline project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
