@@ -1,0 +1,35 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t "cicd-demo-app:${{ github.sha }}" ./app
+
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init -input=false
+
+      - name: Terraform Apply
+        working-directory: terraform
+        run: terraform apply -auto-approve -input=false -var "app_image=cicd-demo-app:${{ github.sha }}"
+
+      - name: Verify deployment
+        run: |
+          Start-Sleep -Seconds 5
+          $root = Invoke-WebRequest -UseBasicParsing http://localhost:8080/
+          $health = Invoke-WebRequest -UseBasicParsing http://localhost:8080/health
+          Write-Output "Root response: $($root.Content)"
+          Write-Output "Health response: $($health.Content)"
+          if ($health.StatusCode -ne 200) { exit 1 }
+          Write-Output "Deployment verified: app is serving traffic through nginx."

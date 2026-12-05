@@ -1,4 +1,9 @@
 terraform {
+  # Fixed state location so CI runs and manual applies share one state.
+  backend "local" {
+    path = "C:/terraform-state/cicd-terraform-pipeline/terraform.tfstate"
+  }
+
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
